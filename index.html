@@ -301,6 +301,20 @@
   .ys li,.ys li.launch{font-weight:400}
   .mstep b{text-wrap:balance;word-break:keep-all}
   .year .ys{margin-top:12px;gap:5px}
+  /* ===== 상단 형식 (2026-12-08): 10대 과제 띠 위 · 연도별 할 일 · 마일스톤은 달력 바로 위 ===== */
+  .tf{margin-top:16px}
+  .tfl{font-size:14px;white-space:normal;line-height:1.4;padding:8px 14px}
+  .year{padding-bottom:6px}
+  .ysum{display:block;padding:4px 12px 62px}
+  .ysum .ys{display:flex;flex-direction:column;gap:4px}
+  .ysum .ys li{font-size:14px}
+  .ys li.data::before,.ys li.low::before,.ys li.up::before{background:var(--dk)}
+  .ysum.last .ys li{max-width:none;white-space:nowrap}
+  .hcell2{display:flex;align-items:flex-end;padding:0 12px 14px 14px;background:#F3F7FD}
+  .ysum{background:#F3F7FD}
+  .msl .lb{font-size:13px;bottom:14px;background:#F3F7FD}
+  .msl .lb .num{font-weight:400}
+  .grid{margin-top:22px}
 </style>
 </head>
 <body>
@@ -320,12 +334,8 @@
     </div>
   </div>
 
-  <div class="msflow" id="msflow"></div>
-
-  <div class="grid" id="g"></div>
-
   <div class="tf">
-    <div class="tfl ai">교과서 10대 과제 중 AI랩 과제</div>
+    <div class="tfl ai">교과서<br>10대 과제 중<br>AI랩 과제</div>
     <div class="tsg">
       <div class="tcol"><div class="th"><b>7</b>Y클라우드 플랫폼 혁신</div><div><div class="sl" data-c="7-1"><b>7-1</b><span class="sn">플랫폼 이용 편의 개선</span><span class="rn"></span></div><div class="sl" data-c="7-2"><b>7-2</b><span class="sn">과목 특화 AI 서비스</span><span class="rn"></span></div><div class="sl" data-c="7-3"><b>7-3</b><span class="sn">활성회원·반복 이용</span><span class="rn"></span></div></div></div>
       <div class="tcol"><div class="th"><b>8</b>데이터 기반 고객 경험</div><div><div class="sl" data-c="8-1"><b>8-1</b><span class="sn">VOC 기반 개선 체계</span><span class="rn"></span></div><div class="sl" data-c="8-2"><b>8-2</b><span class="sn">고객 접점 이용 전환</span><span class="rn"></span></div><div class="sl" data-c="8-3"><b>8-3</b><span class="sn">이용 시나리오 개선</span><span class="rn"></span></div></div></div>
@@ -333,6 +343,9 @@
       <div class="tcol"><div class="th"><b>10</b>AI 기반 교과서 회사<span class="cm">3개 부서 공통</span></div><div><div class="sl" data-c="10-1"><b>10-1</b><span class="sn">교과서 기반 AI 서비스</span><span class="rn"></span></div><div class="sl" data-c="10-2"><b>10-2</b><span class="sn">편집 업무 AX 지원</span><span class="rn"></span></div><div class="sl" data-c="10-3" data-f="상시"><b>10-3</b><span class="sn">AI 기반 기획·운영 전환</span><span class="rn"></span></div></div></div>
     </div>
   </div>
+
+  <div class="grid" id="g"></div>
+
 
 
 </div>
@@ -467,22 +480,19 @@ function renderChart() {
   renderTasks();
   g.innerHTML = ''; curShut = false;
   g.classList.toggle('sum', !detail);
-  add('hcell0',`<div class="hk">※ 과제명 옆 번호(예: 7-1)는 본 과제가 기여하는<br>'교과서 10대 과제' 번호를 의미함<br>(세부 내용은 하단 표 참고)</div>`,{gridColumn:'1 / 3'}); add('hcell0 hr','',{gridColumn:`${C0+Q}`}); add('hcell2','',{gridColumn:'1 / 3'}); add('hcell2 hr','',{gridColumn:`${C0+Q}`});
+  add('hcell0','',{gridColumn:'1 / 3'}); add('hcell0 hr','',{gridColumn:`${C0+Q}`}); add('hcell2',`<div class="hk">※ 과제명 옆 번호(예: 7-1)는 본 과제가 기여하는<br>'교과서 10대 과제' 번호를 의미함<br>(세부 내용은 상단 표 참고)</div>`,{gridColumn:'1 / 3'}); add('hcell2 hr','',{gridColumn:`${C0+Q}`});
   add('hcell c1','',{gridColumn:'1'});
   add('hcell c2','',{gridColumn:'2'});
   add('hcell hr','협업',{gridColumn:`${C0+Q}`,paddingLeft:'14px'});
   // 연도 제목 + 그해 핵심만 (마일스톤과 같은 말은 뺌)
   const yearSum=[
-    ['2027','기준선·검증',[['make','자료 정보 DB 셋팅'],['launch','문제은행·문법예문뱅크·AI 기능·작업공간·과목별 MVP 오픈'],['data','1차 검증 → 고도화·수정 → 2차 오픈·검증']]],
-    ['2028','베타 오픈·검증',[['launch','문제은행·문법예문뱅크·AI 기능·작업공간·과목별 베타(v1) 오픈'],['launch','문제은행·문법예문뱅크·AI 기능 베타(v2) 오픈']]],
-    ['2029','베타 운영',[['launch','작업공간·과목별 베타(v2) 오픈'],['make','메인 사이트 전환 준비']]],
+    ['2027','기준선·검증',[['plan','과목별 시장조사·기획'],['make','자료 정보 DB 셋팅·사이트 반영'],['launch','문제은행·문법예문뱅크·AI 기능·작업공간 MVP 오픈'],['launch','과목별 MVP 오픈'],['data','MVP 1차 검증 → 고도화·수정 → 2차 오픈·검증'],['make','문제은행·문법예문뱅크·AI 기능 베타 개발'],['launch','편집 업무 AX 베타 버전 오픈']]],
+    ['2028','베타 오픈·검증',[['launch','문제은행·문법예문뱅크·AI 기능 베타(v1) 오픈'],['launch','작업공간·과목별 베타(v1) 오픈'],['data','베타 사용성 검증'],['make','전 서비스 v2 개발'],['launch','문제은행·문법예문뱅크·AI 기능 베타(v2) 오픈'],['low','편집 업무 AX 운영 개선']]],
+    ['2029','베타 운영',[['launch','작업공간·과목별 베타(v2) 오픈'],['data','베타 사용성 검증'],['make','메인 사이트 전환 준비']]],
   ];
   yearSum.forEach(([y,t,items],i)=>
-    { add('year',`<span class="y">${y}</span><span class="t">${t}</span><ul class="ys">${items.map(([p,s])=>`<li class="${p}">${esc(s)}</li>`).join('')}</ul>`,{gridColumn:`${C0+i*12} / span 12`});
-      add('ysum','',{gridColumn:`${C0+i*12} / span 12`}); });
-  // 맨 위 마일스톤 흐름 (표 머리에는 번호만)
-  document.getElementById('msflow').innerHTML = D.milestones.map(([q,d,t],i)=>
-    `${i?'<span class="marr">›</span>':''}<div class="mstep"><span class="mn">${i+1}</span><div><small>${esc(d)}</small><b>${esc(t)}</b></div></div>`).join('');
+    { add('year',`<span class="y">${y}</span><span class="t">${t}</span>`,{gridColumn:`${C0+i*12} / span 12`});
+      add('ysum'+(i===yearSum.length-1?' last':''),`<ul class="ys">${items.map(([p,s])=>`<li class="${p}">${esc(s)}</li>`).join('')}</ul>`,{gridColumn:`${C0+i*12} / span 12`}); });
   for(let i=0;i<Q;i++) add('qrow'+(i%12===0?' first':(i%3===0?' q0':'')),`${i%12+1}월`,{gridColumn:`${C0+i}`});
 
   const barsRow=(row,bars,small,rid,extra='',blankSame=null)=>{
@@ -536,8 +546,9 @@ function renderChart() {
   D.milestones.forEach(([q,d,t],i)=>{
     const col = q<Q ? C0+q : C0+Q-1;
     // 다이아몬드는 분기 줄(고정), 날짜·내용은 요약 줄 아래(스크롤)
-    const el=add('ms',`<i class="dm"></i><span class="mlb mn">${i+1}</span>`,{gridColumn:`${col}`});
-    if(q===Q){el.querySelector('.dm').style.left='calc(100% - 10px)'; el.querySelector('.mlb').style.left='calc(100% - 10px)';}
+    const el=add('ms',`<i class="dm"></i>`,{gridColumn:`${col}`});
+    const lb=add('msl',`<span class="lb"><span class="num">${esc(d)}</span><br>${esc(t)}</span>`,{gridColumn:`${col}`});
+    if(q===Q){el.querySelector('.dm').style.left='calc(100% - 10px)'; const l=lb.querySelector('.lb'); l.style.left='calc(100% - 10px)'; l.style.transform='translateX(-90%)';}
   });
   // 스크롤해도 연도·분기 머리는 위에 고정
   const yr=g.querySelector('.year'); if(yr) g.style.setProperty('--yh', yr.offsetHeight+'px');
