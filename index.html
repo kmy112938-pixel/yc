@@ -760,9 +760,11 @@ function renderM27(){
   const cnt=m=>Math.max(1,data[m].length);
   let tot=0, acc=0, cut=6, bd=1e9; for(let m=1;m<=12;m++) tot+=cnt(m);
   for(let k=1;k<12;k++){ acc+=cnt(k); const d=Math.abs(tot-2*acc); if(d<bd){bd=d;cut=k;} }
-  const rowsOf=m=>{ const L=data[m], mm=`<td class="mm" rowspan="${Math.max(1,L.length)}"><b>${m}월</b>${ms[m]?`<i>◆ ${esc(ms[m])}</i>`:''}</td>`;
+  const rowsOf=m=>{ const keys=[], grp={}; data[m].forEach(r=>{ const k=r[0]+'|'+r[1]; if(!grp[k]){grp[k]=[];keys.push(k);} grp[k].push(r); });
+    /* 같은 과제는 붙여 놓고 과제명은 한 번만 */
+    const L=keys.flatMap(k=>grp[k]), span=L.map((r,i)=>i&&L[i-1][0]===r[0]&&L[i-1][1]===r[1]?0:grp[r[0]+'|'+r[1]].length), mm=`<td class="mm" rowspan="${Math.max(1,L.length)}"><b>${m}월</b>${ms[m]?`<i>◆ ${esc(ms[m])}</i>`:''}</td>`;
     if(!L.length) return `<tr class="mf">${mm}<td class="mnone" colspan="3">새로 시작하는 일 없음</td></tr>`;
-    return L.map((r,i)=>`<tr${i===0?' class="mf"':''}>${i===0?mm:''}<td class="mk"><em>${String(r[0]).padStart(2,'0')}</em>${esc(r[1])}</td><td${r[4]?' class="op"':''}>${esc(r[2]).replace(/·/g,'\u2060·\u2060')}</td><td class="mp">${esc(r[3])}</td></tr>`).join(''); };
+    return L.map((r,i)=>`<tr${i===0?' class="mf"':''}>${i===0?mm:''}${span[i]?`<td class="mk"${span[i]>1?` rowspan="${span[i]}"`:''}><em>${String(r[0]).padStart(2,'0')}</em>${esc(r[1])}</td>`:''}<td${r[4]?' class="op"':''}>${esc(r[2]).replace(/·/g,'\u2060·\u2060')}</td><td class="mp">${esc(r[3])}</td></tr>`).join(''); };
   const tbl=list=>`<table class="mt"><thead><tr><th>월</th><th>과제</th><th>할 일</th><th>기간</th></tr></thead><tbody>${list.map(rowsOf).join('')}</tbody></table>`;
   const L=[...Array(12)].map((_,i)=>i+1);
   document.getElementById('mgrid').innerHTML = tbl(L.slice(0,cut)) + tbl(L.slice(cut));
