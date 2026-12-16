@@ -200,6 +200,7 @@
   .nsub{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:3px}
   .nsub small{margin-top:0}
   .nsub .tks{margin-top:0}
+  .nsub small a,.name.sub small a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
   /* 연번·이름은 모두 왼쪽 위에 맞춤 */
   .no,.no.blk{align-items:flex-start;padding-top:17px}
   .name,.bhead{justify-content:flex-start;padding-top:14px;padding-bottom:16px}
@@ -400,6 +401,7 @@ const rows=[
   ['첫 수업 지원','예비 교사·발령 1년 차',[['plan',0,3,'사전 협의'],['low',1,2,'기존 콘텐츠로 안내',1],['plan',3,2,'서비스 기획'],['make',5,1,'프로토 개발',1],['make',6,2,'MVP 개발'],['launch',8,2,'MVP 오픈(예비 교사)·1차 검증'],['make',10,2,'고도화·수정',1],['launch',12,3,'2차 오픈(첫 2주 완성팩·첫 사용 안내)·이용 검증'],['make',15,2,'베타 개발'],['launch',17,1,'베타(v1) 오픈 - 첫 1년 큐레이션 포함'],['data',17,4,'사용성 검증'],['make',21,3,'v2 개발'],['launch',24,1,'베타(v2) 오픈'],['data',24,12,'사용성 검증'],['make',30,6,'메인 사이트 전환 준비',2]],'영편','7-3 9-1'],
   // 과목별: 각 편집팀 주관. 시장조사·기획(PoC 포함) → 프로토 → MVP 오픈·1차 검증 → 고도화·수정 → 2차 오픈·검증 → 베타
   {block:'과목별 특화서비스', lead:true, help:'팀', task:'7-2',
+   more:[['make',3,5,'정보: 블록체인 실험 기능 바이브코딩·시험',2]],
    common:[['plan',0,2,'과목별 시장조사⁠·⁠기획'],['make',2,1,'과목별 프로토 개발',1],['make',3,2,'과목별 MVP 개발'],['launch',5,3,'과목별 MVP 오픈·1차 검증'],['make',8,2,'고도화·수정',1],['launch',10,3,'2차 오픈·검증'],['make',13,4,'과목별 베타 개발'],['launch',17,1,'베타(v1) 오픈'],['data',17,7,'사용성 검증'],['make',17,7,'v2 개발'],['launch',24,1,'베타(v2) 오픈'],['data',24,12,'사용성 검증'],['make',30,6,'메인 사이트 전환 준비']],
    items:[
     ['영어','리딩·수행평가·AI Writing',[['plan',0,2,'시장조사⁠·⁠기획'],['make',2,1,'프로토 개발',1],['make',3,2,'MVP 개발'],['launch',5,3,'MVP 오픈·1차 검증'],['make',8,2,'고도화·수정',1],['launch',10,3,'2차 오픈·검증'],['make',13,4,'베타 개발'],['launch',17,1,'베타(v1) 오픈'],['data',17,7,'사용성 검증'],['make',17,7,'v2 개발'],['launch',24,1,'베타(v2) 오픈'],['data',24,12,'사용성 검증'],['make',30,6,'메인 사이트 전환 준비'],['plan',0,4,'지문 저작권·AI 변형 허용 확인',2]]],
@@ -408,7 +410,7 @@ const rows=[
     ['체육','숏츠·영상 DB·평가',[['plan',0,2,'시장조사⁠·⁠기획'],['make',2,1,'프로토 개발',1],['make',3,2,'MVP 개발'],['launch',5,3,'MVP 오픈(시제품 수업 테스트)'],['make',8,2,'고도화·수정',1],['launch',10,3,'2차 오픈·검증'],['make',13,4,'베타 개발'],['launch',17,1,'베타(v1) 오픈'],['data',17,7,'사용성 검증'],['make',17,7,'v2 개발'],['launch',24,1,'베타(v2) 오픈'],['data',24,12,'사용성 검증'],['make',30,6,'메인 사이트 전환 준비']]],
     ['보건','자료 추천·PPT 편집',[['plan',0,2,'시장조사⁠·⁠기획'],['make',2,1,'프로토 개발',1],['make',3,2,'MVP 개발'],['launch',5,3,'MVP 오픈(시안⁠·⁠템플릿 검증)'],['make',8,2,'고도화·수정',1],['launch',10,3,'2차 오픈·검증'],['make',13,4,'베타 개발'],['launch',17,1,'베타(v1) 오픈⁠·⁠초·중·고 시범'],['data',17,7,'사용성 검증'],['make',17,7,'v2 개발'],['launch',24,1,'베타(v2) 오픈'],['data',24,12,'사용성 검증'],['make',30,6,'메인 사이트 전환 준비']]],
     ['한문','쓰기 활동지·평가 세트',[['plan',0,2,'시장조사⁠·⁠기획'],['make',2,1,'프로토 개발',1],['make',3,2,'MVP 개발'],['launch',5,3,'MVP 오픈(활동지 수업 테스트)'],['make',8,2,'고도화·수정',1],['launch',10,3,'2차 오픈·검증'],['make',13,4,'베타 개발'],['launch',17,1,'베타(v1) 오픈'],['data',17,7,'사용성 검증'],['make',17,7,'v2 개발'],['launch',24,1,'베타(v2) 오픈'],['data',24,12,'사용성 검증'],['make',30,6,'메인 사이트 전환 준비']]],
-    ['정보 외','정보·실과·진로',[['plan',0,2,'시장조사⁠·⁠기획'],['make',2,1,'프로토 개발',1],['make',3,2,'MVP 개발'],['launch',5,3,'MVP 오픈·1차 검증'],['make',8,2,'고도화·수정',1],['launch',10,3,'2차 오픈·검증'],['make',13,4,'베타 개발'],['launch',17,1,'베타(v1) 오픈'],['data',17,7,'사용성 검증'],['make',17,7,'v2 개발'],['launch',24,1,'베타(v2) 오픈'],['data',24,12,'사용성 검증'],['make',30,6,'메인 사이트 전환 준비']]],
+    ['정보 외','정보·실과·진로',[['plan',0,2,'시장조사⁠·⁠기획'],['make',2,1,'프로토 개발',1],['make',3,2,'MVP 개발'],['launch',5,3,'MVP 오픈·1차 검증'],['make',8,2,'고도화·수정',1],['launch',10,3,'2차 오픈·검증'],['make',13,4,'베타 개발'],['launch',17,1,'베타(v1) 오픈'],['data',17,7,'사용성 검증'],['make',17,7,'v2 개발'],['launch',24,1,'베타(v2) 오픈'],['data',24,12,'사용성 검증'],['make',30,6,'메인 사이트 전환 준비'],['make',3,5,'블록체인 실험 기능 바이브코딩·시험',2]],'https://incheon-blockchain-textbook.vercel.app/'],
   ]},
   ['VOC 반영','FGI · VOC',[['data',0,36,'편집국 만족도 조사 동행 · 찾아가는 Y클라우드']],'영편','8-1 8-2 9-1'],
   ['편집 업무 AX 지원','Deep Y Creator 적용 확대',[['plan',0,3,'편집국 요구조사'],['make',2,4,'DYC 교과서 버전으로 개발'],['data',6,3,'1차 개발 사용성 검증'],['up',8,3,'고도화'],['launch',11,1,'베타 버전 오픈'],['low',11,13,'운영 개선']],'편','10-2','Y클라우드 밖 AI랩 과제'],
@@ -513,7 +515,7 @@ function renderChart() {
   add('hcell hr','협업',{gridColumn:`${C0+Q}`,paddingLeft:'14px'});
   // 연도 제목 + 그해 핵심만 (마일스톤과 같은 말은 뺌)
   const yearSum=[
-    ['2027','기준선·검증',[['plan','과목별 시장조사·기획'],['make','자료 정보 DB 셋팅·사이트 반영'],['launch','문제은행·문법예문뱅크·AI 기능·작업공간 MVP 오픈'],['launch','과목별 MVP 오픈'],['launch','첫 수업 지원 MVP 오픈(예비 교사)'],['data','MVP 1차 검증 → 고도화·수정 → 2차 오픈·검증'],['make','문제은행·문법예문뱅크·AI 기능 베타 개발'],['launch','편집 업무 AX 베타 버전 오픈']]],
+    ['2027','기준선·검증',[['plan','과목별 시장조사·기획'],['make','자료 정보 DB 셋팅·사이트 반영'],['launch','문제은행·문법예문뱅크·AI 기능·작업공간 MVP 오픈'],['launch','과목별 MVP 오픈'],['make','정보 교과서 블록체인 실험 기능 바이브코딩 시험'],['launch','첫 수업 지원 MVP 오픈(예비 교사)'],['data','MVP 1차 검증 → 고도화·수정 → 2차 오픈·검증'],['make','문제은행·문법예문뱅크·AI 기능 베타 개발'],['launch','편집 업무 AX 베타 버전 오픈']]],
     ['2028','베타 오픈·검증',[['launch','첫 2주 완성팩·첫 사용 안내 오픈'],['launch','문제은행·문법예문뱅크·AI 기능 베타(v1) 오픈'],['launch','작업공간·과목별·첫 수업 지원 베타(v1) 오픈'],['data','베타 사용성 검증'],['make','전 서비스 v2 개발'],['launch','문제은행·문법예문뱅크·AI 기능 베타(v2) 오픈'],['low','편집 업무 AX 운영 개선']]],
     ['2029','베타 운영',[['launch','작업공간·과목별 베타(v2) 오픈'],['launch','첫 수업 지원 베타(v2) 오픈'],['data','베타 사용성 검증'],['make','메인 사이트 전환 준비']]],
   ];
@@ -556,17 +558,17 @@ function renderChart() {
       add('help blk',tagsOf(item.help),{gridRow:`${r} / span ${span}`,gridColumn:`${C0+Q}`});
       r++; curShut=!isOpen;
       const same=item.lead?null:b=>item.common.some(c=>c[1]===b[1]&&c[2]===b[2]&&c[3]===b[3]);
-      item.items.forEach(([nm,s,bars],k)=>{
-        add('name sub sr',`<b>${esc(nm)}</b><small>${esc(s)}</small>`,{gridRow:`${r}`,gridColumn:'2',minHeight:hOf(shownOf(bars,same),'var(--srowh)')});
+      item.items.forEach(([nm,s,bars,url],k)=>{
+        add('name sub sr',`<b>${esc(nm)}</b><small>${esc(s)}${url?` · <a href="${esc(url)}" target="_blank" rel="noopener">시험 페이지 ↗</a>`:''}</small>`,{gridRow:`${r}`,gridColumn:'2',minHeight:hOf(shownOf(bars,same),'var(--srowh)')});
         barsRow(r,bars,true,`${nn}-${k+1}`,'',same); r++;
       });
       curShut=false;
       return;
     }
-    const [nm,s,bars,help,task,sep]=item;
+    const [nm,s,bars,help,task,sep,url]=item;
     if(sep){ add('sepr',`<span>${esc(sep)}</span>`,{gridRow:`${r}`,gridColumn:'1 / -1'}); r++; }
     add('no',num,{gridRow:`${r}`,gridColumn:'1'});
-    add('name',`<b>${esc(nm)}</b><div class="nsub"><small>${esc(s)}</small>${task?`<span class="tks">${taskOf(task)}</span>`:''}</div>`,{gridRow:`${r}`,gridColumn:'2',minHeight:hOf(visOf(bars,false),'var(--rowh)')});
+    add('name',`<b>${esc(nm)}</b><div class="nsub"><small>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(s)} ↗</a>`:esc(s)}</small>${task?`<span class="tks">${taskOf(task)}</span>`:''}</div>`,{gridRow:`${r}`,gridColumn:'2',minHeight:hOf(visOf(bars,false),'var(--rowh)')});
     barsRow(r,bars,false,nn);
     add('help',tagsOf(help),{gridRow:`${r}`,gridColumn:`${C0+Q}`});
     r++;
